@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning dashboard</title>
+<style>
+  :root {
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #8a94a6;
+    --up: #22c55e;
+    --down: #ef4444;
+    --link: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2ff;
+    color: var(--text);
+  }
+  .hero {
+    padding: 40px 24px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    color: #ffffff;
+    text-align: center;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 36px; }
+  .hero p { margin: 0; opacity: 0.85; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(99, 102, 241, 0.28);
+  }
+  .stat-card h2 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .value { font-size: 34px; font-weight: bold; margin: 0 0 8px; }
+  .delta { font-size: 14px; font-weight: bold; margin: 0 0 14px; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .stat-card a { color: var(--link); font-size: 14px; text-decoration: none; }
+  .stat-card a:focus { outline: none; }
+  .spark { display: block; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Learning dashboard</h1>
+    <p>Your week at a glance</p>
+  </div>
+  <main>
+    <div class="grid">
+      <div class="stat-card">
+        <h2>Active learners</h2>
+        <p class="value">1,248</p>
+        <svg class="spark" width="96" height="24" viewBox="0 0 96 24"><polyline points="0,20 24,14 48,16 72,8 96,4" fill="none" stroke="#6366f1" stroke-width="2"/></svg>
+        <p class="delta up">&#9650; 12% vs last week</p>
+        <a href="#report-active-learners">View report</a>
+      </div>
+      <div class="stat-card">
+        <h2>Lessons completed</h2>
+        <p class="value">8,431</p>
+        <svg class="spark" width="96" height="24" viewBox="0 0 96 24"><polyline points="0,18 24,15 48,11 72,12 96,6" fill="none" stroke="#6366f1" stroke-width="2"/></svg>
+        <p class="delta up">&#9650; 4% vs last week</p>
+        <a href="#report-lessons-completed">View report</a>
+      </div>
+      <div class="stat-card">
+        <h2>Average quiz score</h2>
+        <p class="value">82%</p>
+        <svg class="spark" width="96" height="24" viewBox="0 0 96 24"><polyline points="0,6 24,9 48,8 72,13 96,16" fill="none" stroke="#6366f1" stroke-width="2"/></svg>
+        <p class="delta down">&#9660; 3 points vs last week</p>
+        <a href="#report-average-quiz-score">View report</a>
+      </div>
+      <div class="stat-card">
+        <h2>New signups</h2>
+        <p class="value">96</p>
+        <svg class="spark" width="96" height="24" viewBox="0 0 96 24"><polyline points="0,12 24,12 48,12 72,12 96,12" fill="none" stroke="#6366f1" stroke-width="2"/></svg>
+        <p class="delta up">&#9650; 0% vs last week</p>
+        <a href="#report-new-signups">View report</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
