@@ -1,5 +1,7 @@
 # UI Scout
 
+[![Validate UI Scout](https://github.com/ethandacoder1/frontend-ui-scout/actions/workflows/validate.yml/badge.svg)](https://github.com/ethandacoder1/frontend-ui-scout/actions/workflows/validate.yml)
+
 ### Find it. Vet it. Fit it. Ship it.
 
 **A research-first frontend component discovery skill for AI coding agents.**
@@ -94,6 +96,10 @@ clarity, and a polished visual experience. Keep existing business logic.
 
 See [examples/worked-example.md](examples/worked-example.md) for an illustrative input-to-output run: a dashboard statistics-card redesign, how the skill routes research, what the comparison looks like, and the exact shape of the final report.
 
+## Pilot comparison experiment
+
+[experiments/controlled-comparison/REPORT.md](experiments/controlled-comparison/REPORT.md) documents a small controlled comparison: the same dashboard stat-card task built with a generic approach and with the UI Scout procedure, scored by a committed static checklist (`score.py`). Scope, stated plainly: single task, same author, not blinded, illustrative pilot. It shows which failure modes the procedure's gates and rubric catch on one task; it is not proof of general effectiveness, and the report includes the protocol a proper multi-task blinded agent experiment would need.
+
 ## How it works
 
 ```mermaid
@@ -126,9 +132,11 @@ frontend-ui-scout/
 ├── CONTRIBUTING.md
 ├── .github/workflows/validate.yml
 ├── examples/worked-example.md
+├── experiments/controlled-comparison/  (pilot artifacts, score.py, REPORT.md)
 ├── requirements-dev.txt
 ├── scripts/validate_skill.py
 ├── tests/test_validate_skill.py
+├── tests/test_score_experiment.py
 └── skills/
     └── frontend-ui-scout/
         ├── SKILL.md
